@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block title %}Domaines et projets — Cockpit Loco{% endblock %}
+{% block heading %}Domaines et projets{% endblock %}
+{% block sub %}Ce qui a une fin et une date, ce que tu entretiens toujours{% endblock %}
+{% block main %}
+{% for group in [["Projets", projects], ["Domaines", areas]] %}
+<section class="num-sec">
+  <div class="sec-h"><span class="sec-n">0{{ loop.index }}</span><h2 class="sec-t">{{ group[0] }} <span class="sec-x"><span class="count">{{ group[1] | length }}</span></span></h2></div>
+  <div class="panel num-body">
+    <ul class="l-rows">
+      {% for f in group[1] %}
+      <li>
+        <a class="l-row" href="{{ f.href }}">
+          <span class="l-ic">{{ <ic n="folder" /> }}</span>
+          <span class="l-main"><b>{{ f.title }}</b>{% if f.summary %}<span class="muted">{{ f.summary }}</span>{% endif %}</span>
+          {% if f.status %}<span class="pill quiet">{{ f.status }}</span>{% endif %}
+          <span class="count">{% if f.open > 0 %}{{ f.open }} todo{% if f.open > 1 %}s{% endif %}{% else %}—{% endif %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

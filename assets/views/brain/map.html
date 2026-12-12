@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Carte — Cockpit Loco{% endblock %}
+{% block heading %}Brain{% endblock %}
+{% block sub %}Carte du brain{% endblock %}
+{% block main %}
+<div class="br-view">
+{% set sub = "map" %}{% include "brain/_head.html" %}
+<div id="br-body">
+{% include "brain/_nav.html" %}
+<p>{% if hide %}<a href="/brain/map">Montrer le privé</a>{% elif can_show %}<a href="/brain/map?private=hide">Masquer le privé</a>{% endif %}</p>
+<figure class="map">
+  <svg viewBox="0 0 {{ width }} {{ height }}" role="img" aria-label="Carte des notes et de leurs liens">
+    <g class="edges">{% for l in lines %}<line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}"/>{% endfor %}</g>
+    <g class="nodes">{% for n in nodes %}<a href="{{ n.href }}"><circle cx="{{ n.x }}" cy="{{ n.y }}" r="{{ n.r }}" class="{{ n.kind }}{% if n.private %} private{% endif %}"><title>{{ n.title }}</title></circle></a>{% endfor %}</g>
+  </svg>
+</figure>
+</div>
+</div>
+{% endblock %}

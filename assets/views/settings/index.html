@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+{% block title %}Réglages — Cockpit Loco{% endblock %}
+{% block heading %}Réglages{% endblock %}
+{% block sub %}Le thème change tout de suite, sur cet appareil.{% endblock %}
+{% block main %}
+<div class="settings-view">
+  <section class="st-sec">
+    <div class="sec-h"><span class="sec-n">01</span><h2 class="sec-t" id="st-theme">Thème</h2></div>
+    <form method="post" action="/settings/theme" class="st-theme-f">
+      <input type="hidden" name="back" value="{{ path }}">
+      {% if follow %}<input type="hidden" name="follow" value="1"><input type="hidden" name="night" value="{{ chosen_night }}">{% endif %}
+      {% for group in [["Clair", "st-light", false], ["Sombre", "st-dark", true]] %}
+      <h3 class="pal-gh" id="{{ group[1] }}">{{ group[0] }}</h3>
+      <div class="pal-grid" role="group" aria-labelledby="{{ group[1] }}">
+        {% for p in palettes %}{% if p.dark == group[2] %}
+        <button type="submit" name="palette" value="{{ p.id }}" class="pal-card{% if p.id == chosen %} on{% endif %}" aria-pressed="{% if p.id == chosen %}true{% else %}false{% endif %}">
+          <span class="pal-prev" data-palette="{{ p.id }}" aria-hidden="true"><span class="pp-ink"><span class="pp-go">{{ <ic n="play" /> }}25</span></span><span class="pp-side"><span class="pp-card"></span><span class="pp-states"><i class="pp-ok"></i><i class="pp-late"></i></span></span></span>
+          <span class="pal-name"><span>{{ p.name }}</span>{% if p.id == chosen %}<span class="pal-on">Actif</span>{% endif %}</span>
+          <span class="pal-line">{{ p.line }}</span>
+        </button>
+        {% endif %}{% endfor %}
+      </div>
+      {% endfor %}
+    </form>
+    <div class="st-follow">
+      <form method="post" action="/settings/theme">
+        <input type="hidden" name="back" value="{{ path }}">
+        <input type="hidden" name="palette" value="{{ chosen }}">
+        <input type="hidden" name="night" value="{{ chosen_night }}">
+        <button type="submit" name="follow" value="{% if follow %}0{% else %}1{% endif %}" role="switch" aria-checked="{% if follow %}true{% else %}false{% endif %}" class="sw-row" id="st-follow">
+          <span class="sw-l"><span class="sw-t">Suivre le système</span><span class="sw-d">Ta palette le jour, ta palette de nuit quand l'appareil passe en sombre.</span></span>
+          <span class="sw" aria-hidden="true"></span>
+        </button>
+      </form>
+      {% if follow %}
+      <form method="post" action="/settings/theme" class="st-night">
+        <input type="hidden" name="back" value="{{ path }}">
+        <input type="hidden" name="palette" value="{{ chosen }}">
+        <input type="hidden" name="follow" value="1">
+        <p class="st-nl" id="st-night">Palette de nuit</p>
+        <div class="night-opts" role="group" aria-labelledby="st-night">
+          {% for p in palettes %}{% if p.dark %}<button type="submit" name="night" value="{{ p.id }}" class="night-opt{% if p.id == chosen_night %} on{% endif %}" aria-pressed="{% if p.id == chosen_night %}true{% else %}false{% endif %}"><span class="night-sw" data-palette="{{ p.id }}"><i></i><i></i></span>{{ p.name }}</button>{% endif %}{% endfor %}
+        </div>
+      </form>
+      {% endif %}
+    </div>
+  </section>
+  <section class="st-sec">
+    <div class="sec-h"><span class="sec-n">02</span><h2 class="sec-t" id="st-lang">Langue</h2></div>
+    <form method="post" action="/settings/language" class="st-seg" role="group" aria-labelledby="st-lang">
+      <input type="hidden" name="back" value="{{ path }}">
+      <button type="submit" name="lang" value="fr"{% if not english %} class="on" aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>FR — Français</button>
+      <button type="submit" name="lang" value="en"{% if english %} class="on" aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>EN — English</button>
+    </form>
+  </section>
+  <section class="st-sec">
+    <div class="sec-h"><span class="sec-n">03</span><h2 class="sec-t" id="st-notif">Notifications</h2></div>
+    <div class="panel st-rows">
+      <div class="st-row">
+        <span class="st-rt">{{ <ic n="bell" cls="ic st-ic" /> }}<span><b>Récap du soir à 21 h</b> <span class="muted small"><b>{{ subscriptions }}</b> appareil{% if subscriptions > 1 %}s{% endif %} abonné{% if subscriptions > 1 %}s{% endif %} à cockpit-loco.</span></span></span>
+        <div class="st-push" data-vapid="{{ vapid }}" hidden>
+          <button type="button" data-push="on">Activer sur cet appareil</button>
+          <button type="button" data-push="off">Désactiver sur cet appareil</button>
+        </div>
+      </div>
+      <p class="st-row muted small">Les notifications ne partent que vers les appareils activés ici, depuis les clés propres à cockpit-loco.</p>
+    </div>
+  </section>
+  <section class="st-sec">
+    <div class="sec-h"><span class="sec-n">04</span><h2 class="sec-t" id="st-agenda">Agenda</h2></div>
+    <div class="panel st-rows">
+      <p class="st-row">{{ <ic n="planner" cls="ic st-ic" /> }} {% if calendar %}Agenda branché ({{ calendar }}) : il compte dans la charge.{% else %}Aucun agenda branché : la charge ne compte que les todos et les routines.{% endif %}</p>
+    </div>
+  </section>
+</div>
+{% endblock %}

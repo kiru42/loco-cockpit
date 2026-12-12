@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}Objectifs — Cockpit Loco{% endblock %}
+{% block eye %}{{ day }}{% endblock %}
+{% block heading %}Objectifs{% endblock %}
+{% block sub %}{{ sub }}{% endblock %}
+{% block main %}
+<div class="pillars">
+  {% for p in pillars %}
+  <section class="pillar">
+    <div class="sec-h"><span class="sec-n">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span><h2 class="sec-t">{{ p.name }} <span class="sec-x"><span class="count">{{ p.goals | length }}</span></span></h2></div>
+    <div class="panel g-table">
+      <div class="g-head"><span>Objectif</span><span>Progrès</span><span>Échéance</span><span>Statut</span><span>Prochaine étape</span></div>
+      <div class="goals">
+        {% for g in p.goals %}
+        <div class="goal-card g-{{ g.state }}{% if g.paused %} g-paused{% endif %}">
+          <div class="g-row">
+            <span class="g-open"><span class="gid">{{ g.id }}</span><span class="g-title">{{ g.title }}</span></span>
+            <span class="g-prog"><span class="g-bar"><span class="w-{{ g.pct }}"></span></span><span class="g-plabel">{% if g.target > 0 %}{{ g.current }}/{{ g.target }} · {% endif %}{{ g.pct }} %</span></span>
+            <span class="g-due">{{ g.deadline }}</span>
+            <span class="g-status s-{% if g.paused %}paused{% elif g.state == "none" or g.state == "" %}still{% else %}{{ g.state }}{% endif %}" title="{{ g.label }}"><span class="s-dot"></span><span class="s-txt">{% if g.paused %}En pause{% elif g.state == "ahead" %}En avance{% elif g.state == "behind" %}En retard{% elif g.state == "ok" %}Dans le plan{% else %}Sans mesure{% endif %}</span></span>
+            <span class="g-next">{% if g.measure %}{{ g.measure }}{% endif %}{% if g.open > 0 %} · {{ g.open }} todo{% if g.open > 1 %}s{% endif %} ouverte{% if g.open > 1 %}s{% endif %}{% endif %}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% else %}<p class="muted">Aucun objectif dans le brain.</p>{% endfor %}
+</div>
+{% endblock %}

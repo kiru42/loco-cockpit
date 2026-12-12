@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Arborescence — Cockpit Loco{% endblock %}
+{% block heading %}Brain{% endblock %}
+{% block sub %}Tes notes : lectures, sources, projets et domaines{% endblock %}
+{% block main %}
+<div class="br-view">
+  {% set sub = "tree" %}{% include "brain/_head.html" %}
+  <div id="br-body">
+    {% include "brain/_nav.html" %}
+    <div class="br-folder-page br-tree-page">
+      <nav class="br-side br-side-open" id="br-side" aria-label="Arborescence">
+        <ul class="br-list">
+          {% for f in tree %}<li>{{ <brfolder f={f} open={true} /> }}</li>{% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+{% endblock %}

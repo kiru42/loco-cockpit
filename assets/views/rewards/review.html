@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block title %}Revue — Cockpit Loco{% endblock %}
+{% block heading %}Revue{% endblock %}
+{% block sub %}Des todos qui n’ont pas bougé depuis longtemps : fais-les, reporte-les ou modifie-les.{% endblock %}
+{% block main %}
+<section class="num-sec" id="triage">
+  <div class="sec-h"><span class="sec-n">01</span><h2 class="sec-t">À trier <span class="sec-x"><span class="count">{{ total }}</span></span></h2></div>
+  {% if triage | length == 0 %}<div class="panel num-body"><p class="muted">Rien à trier.</p></div>{% else %}
+  {% for s in triage %}{% set t = s.card %}{% set tone = "soft" %}
+  <p class="muted small l-stale">Pas touchée depuis {{ s.days }} jours</p>
+  {% include "todos/_task.html" %}
+  {% endfor %}
+  {% endif %}
+</section>
+<section class="num-sec" id="issues">
+  <div class="sec-h"><span class="sec-n">02</span><h2 class="sec-t">Lignes à corriger <span class="sec-x"><span class="count">{{ issues | length }}</span></span></h2></div>
+  <div class="panel num-body">
+    <ul class="l-rows">
+      {% for i in issues %}<li><span class="l-row"><span class="l-main"><b>{{ i.text }}</b><span class="muted">{{ i.problem }} · {{ i.folder }}</span></span></span></li>
+      {% else %}<li><p class="muted">Tout est lisible.</p></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

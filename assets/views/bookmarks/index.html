@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block title %}Favoris — Cockpit Loco{% endblock %}
+{% block heading %}Favoris{% endblock %}
+{% block sub %}Tes liens, rangés par dossier{% endblock %}
+{% block main %}
+<details class="new-todo" id="nouveau-favori">
+  <summary class="quick-add"><span class="qa-plus">{{ <ic n="plus" /> }}</span><span class="qa-l">Nouveau favori</span></summary>
+  <form method="post" action="/bookmarks" class="panel nt-form">
+    <input type="hidden" name="action" value="add"><input type="hidden" name="back" value="{{ path }}">
+    <label class="form-field"><span class="field-lbl">Adresse</span><input name="url" required maxlength="2048" inputmode="url"></label>
+    <label class="form-field"><span class="field-lbl">Titre</span><input name="title" maxlength="300"></label>
+    <label class="form-field"><span class="field-lbl">Dossier</span><select name="folder">{% for f in folders %}<option value="{{ f.value }}">{{ f.label }}</option>{% endfor %}</select></label>
+    <button type="submit" class="primary">Ajouter</button>
+  </form>
+</details>
+{% if pinned | length > 0 %}
+<section class="num-sec">
+  <div class="sec-h"><span class="sec-n">★</span><h2 class="sec-t">Épinglés <span class="sec-x"><span class="count">{{ pinned | length }}</span></span></h2></div>
+  <div class="panel num-body"><ul class="l-rows">{% for b in pinned %}{% include "bookmarks/_item.html" %}{% endfor %}</ul></div>
+</section>
+{% endif %}
+{% for g in groups %}
+<section class="num-sec">
+  <div class="sec-h"><span class="sec-n">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span><h2 class="sec-t">{{ g.label }} <span class="sec-x"><span class="count">{{ g.items | length }}</span></span></h2></div>
+  <div class="panel num-body">
+  {% if g.items | length == 0 %}<p class="muted">Vide.</p>{% else %}
+  <ul class="l-rows">{% for b in g.items %}{% include "bookmarks/_item.html" %}{% endfor %}</ul>
+  {% endif %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

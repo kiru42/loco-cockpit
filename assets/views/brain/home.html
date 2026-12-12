@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block title %}Brain — Cockpit Loco{% endblock %}
+{% block heading %}Brain{% endblock %}
+{% block sub %}Tes notes : lectures, sources, projets et domaines{% endblock %}
+{% block main %}
+<div class="br-view">
+  {% set sub = "home" %}{% include "brain/_head.html" %}
+  <div id="br-body">
+    {% include "brain/_nav.html" %}
+    <section class="num-sec br-start">
+      <div class="sec-h"><span class="sec-n">01</span><h2 class="sec-t" id="br-start-h">Par où commencer</h2></div>
+      <div class="br-grid">
+        <section class="panel br-pan br-reading">
+          <div class="br-pan-h"><h3>{{ <ic n="book" /> }}<span>À lire</span></h3></div>
+          <ul class="br-rows">
+            {% for n in read %}<li><a class="br-row" href="{{ n.href }}" title="{{ n.title }}"><span class="br-rowic">{{ <ic n="book" /> }}</span><span class="br-rowt"><span class="br-rown">{{ n.title }}</span></span></a></li>
+            {% else %}<li class="muted br-empty">Rien en attente.</li>{% endfor %}
+          </ul>
+        </section>
+        <section class="panel br-pan br-sources">
+          <div class="br-pan-h"><h3>{{ <ic n="doc" /> }}<span>Sources récentes</span></h3></div>
+          <ul class="br-rows">
+            {% for n in sources %}<li><a class="br-row" href="{{ n.href }}" title="{{ n.title }}"><span class="br-rowic">{{ <ic n="doc" /> }}</span><span class="br-rowt"><span class="br-rown">{{ n.title }}</span></span></a></li>
+            {% else %}<li class="muted br-empty">Aucune.</li>{% endfor %}
+          </ul>
+        </section>
+        <section class="panel br-pan br-projects">
+          <div class="br-pan-h"><h3>{{ <ic n="folder" /> }}<span>Le brain</span></h3><a class="br-more" href="/brain/tree">Arborescence {{ <ic n="next" /> }}</a></div>
+          <ul class="br-rows">
+            {% for t in tops %}<li><a class="br-row" href="/brain/tree" title="{{ t.label }}"><span class="br-rowic">{{ <ic n="folder" /> }}</span><span class="br-rowt"><span class="br-rown">{{ t.label }}</span><span class="br-rowsub">{{ t.hint }}</span></span><span class="pill quiet">{{ t.count }}</span></a></li>{% endfor %}
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="num-sec br-health">
+      <div class="sec-h"><span class="sec-n">02</span><h2 class="sec-t" id="br-health-h">Santé du brain</h2><div class="sec-aside"><span class="muted small">{{ broken | length }} lien{% if broken | length > 1 %}s{% endif %} cassé{% if broken | length > 1 %}s{% endif %}</span></div></div>
+      <div class="panel num-body">
+        <ul class="br-rows">
+          {% for b in broken %}<li><a class="br-row" href="{{ b.href }}"><span class="br-rowic">{{ <ic n="link" /> }}</span><span class="br-rowt"><span class="br-rown">{{ b.title }}</span><span class="br-rowsub">→ {{ b.to }}</span></span></a></li>
+          {% else %}<li class="muted br-empty">Aucun lien cassé.</li>{% endfor %}
+        </ul>
+        {% if undistilled | length > 0 %}
+        <h3 class="br-day">À résumer</h3>
+        <ul class="br-rows">{% for n in undistilled %}<li><a class="br-row" href="{{ n.href }}"><span class="br-rowic">{{ <ic n="note" /> }}</span><span class="br-rowt"><span class="br-rown">{{ n.title }}</span></span></a></li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

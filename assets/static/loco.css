@@ -1,0 +1,655 @@
+/* cockpit-loco's own bits, on top of the TS cockpit's stylesheet (cockpit.css, copied unchanged):
+ * - what the TS cockpit draws with inline styles or script (bar widths, the « Plus » sheet), done here without either
+ *   (strict CSP: no inline style, no inline script);
+ * - links standing in for the buttons its script wires (a server-rendered page navigates with links and forms).
+ * Every value is one of cockpit.css's tokens. Keep this file small: a look belongs in the TS cockpit. */
+
+/* ---------- links that look like its buttons ---------- */
+a.primary,
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-6);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--r-sm);
+  padding: 6px 12px;
+  font-weight: var(--fw-medium);
+  color: var(--ink);
+  text-decoration: none;
+}
+a.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: var(--bw-thin) solid var(--edge);
+  box-shadow: var(--shadow-hard-sm);
+  font-weight: var(--fw-semibold);
+}
+a.btn:hover {
+  background: var(--hover);
+  text-decoration: none;
+}
+.side #new {
+  border: none;
+  box-shadow: 0 var(--lift-sm) 0 var(--side-drop);
+}
+.side #new .ic,
+.bnav .ic,
+.side-more .ic,
+.plus-sheet .ic {
+  width: 1em;
+  height: 1em;
+}
+.side .cmdk {
+  text-decoration: none;
+}
+
+/* ---------- header: the phone's round search button (the TS cockpit's ⌘K palette is a page here) ---------- */
+.top .top-search {
+  display: none;
+}
+@media (max-width: 760px) {
+  .top .top-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: var(--bw) solid var(--edge);
+    border-radius: var(--r-lg);
+    background: var(--panel);
+    color: var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    font-size: var(--fs-head);
+  }
+}
+
+/* ---------- the phone's tab bar: « + » is a link to the new-todo form, « Plus » opens the sheet below ---------- */
+@media (max-width: 760px) {
+  .bnav #bnav-new {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    min-height: 52px;
+    padding: 0;
+    border: none;
+    border-radius: var(--r-lg);
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 var(--lift-sm) 0 var(--side-drop);
+    font-size: var(--fs-lead);
+  }
+}
+/* « Plus » (phone): a bottom sheet opened by #plus as the URL's target — no script */
+.plus-wrap {
+  display: none;
+}
+.plus-wrap:target {
+  display: block;
+}
+.plus-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: var(--scrim-light);
+}
+.menu.plus-sheet .ps-grid a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-6);
+  min-height: 72px;
+  padding: var(--sp-8) var(--sp-2);
+  border: var(--bw) solid var(--edge);
+  border-radius: var(--r-lg);
+  background: var(--tile);
+  box-shadow: var(--shadow-hard-sm);
+  color: var(--ink);
+  font-size: var(--fs-section);
+  letter-spacing: -0.1px;
+  font-weight: var(--fw-bold);
+  text-align: center;
+  text-decoration: none;
+}
+.menu.plus-sheet .ps-grid a.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.menu.plus-sheet .ps-grid a > span {
+  font-size: var(--fs-lead);
+}
+.menu.plus-sheet .ps-search {
+  text-decoration: none;
+}
+
+/* ---------- toast: the server's message after a write, with « Annuler » ---------- */
+.toast form {
+  display: contents;
+}
+.toast.error {
+  background: var(--danger-text);
+}
+
+/* ---------- a todo's text and project are links here (buttons opening the editor in the TS cockpit) ---------- */
+#view :is(.tt-body a.text, .row-task a.t, .meta a.proj, .p-task a.p-open) {
+  color: inherit;
+  text-decoration: none;
+}
+#view :is(.tt-body a.text, .row-task a.t):hover {
+  color: var(--accent-text);
+}
+.tick-f {
+  display: contents;
+}
+
+/* ---------- ⋯ : the TS cockpit's actions menu, as a <details> (a popover on a desktop, a bottom sheet on a phone) ---- */
+.tt-more {
+  position: relative;
+}
+.tt-more > summary {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: var(--bw-thin) solid var(--edge);
+  border-radius: var(--r);
+  background: var(--panel);
+  list-style: none;
+  cursor: pointer;
+}
+.tt-more > summary::-webkit-details-marker {
+  display: none;
+}
+.tt-more > summary:hover {
+  background: var(--hover);
+}
+.tt-more > summary .ic {
+  width: 16px;
+  height: 16px;
+}
+/* open: the page behind takes the tap that closes it (a tap on the summary, stretched over the page) */
+.tt-more[open] > summary::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  cursor: default;
+}
+.tt-more > .menu {
+  right: 0;
+  top: calc(100% + var(--sp-6));
+  width: 300px;
+  gap: var(--sp-6);
+  cursor: auto;
+}
+.tt-menu form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  padding: 0 var(--sp-8) var(--sp-8);
+}
+.tt-menu .tt-move {
+  flex-direction: row;
+  align-items: center;
+}
+.tt-menu .tt-move select {
+  flex: 1;
+  min-width: 0;
+}
+.tt-menu .tt-done {
+  padding-top: var(--sp-6);
+}
+.tt-menu .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-8);
+}
+@media (max-width: 760px) {
+  .tt-more > summary {
+    width: 40px;
+    height: 40px;
+  }
+  .tt-more[open] > summary::before {
+    z-index: 59;
+    background: var(--scrim-light);
+  }
+  .tt-more > .menu {
+    position: fixed;
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    top: auto;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 70vh;
+    overflow-y: auto;
+    border-radius: var(--r-2xl);
+    padding: var(--sp-20) var(--sp-12) var(--sp-12);
+    background: var(--bg);
+    z-index: 60;
+  }
+}
+/* the Timeline's ⋯ sits at the end of its chips (in the card on a phone) */
+.timeline .row-task .meta .tt-more {
+  margin-left: var(--sp-12);
+}
+@media (max-width: 760px) {
+  .timeline .row-task .meta .tt-more {
+    margin-left: auto;
+  }
+}
+
+/* ---------- « Nouvelle todo »: the quick-add bar opens the editor's fields ---------- */
+.new-todo > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.new-todo > summary::-webkit-details-marker {
+  display: none;
+}
+.new-todo .qa-l {
+  flex: 1;
+  color: var(--muted);
+}
+.new-todo[open] > summary {
+  margin-bottom: var(--sp-8);
+}
+.nt-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-10);
+  margin-bottom: var(--sp-20);
+}
+.nt-form .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-10);
+}
+.nt-form > button {
+  align-self: flex-start;
+}
+
+/* ---------- segmented controls as links (Semaine's zoom): the picked one filled in ink ---------- */
+a.seg-opt {
+  text-decoration: none;
+}
+a.seg-opt[aria-current] span {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: var(--fw-bold);
+}
+a.seg-opt span {
+  min-height: calc(var(--ctl-h) - 2 * var(--sp-2) - 2 * var(--bw));
+}
+/* Semaine: a month's days (no month grid of its own here), a day's ⋯ beside its estimate */
+.p-grid.p-month {
+  --cols: repeat(7, minmax(0, 1fr));
+}
+.p-grid.p-n1 {
+  --cols: minmax(0, 1fr);
+}
+.p-grid.p-n3 {
+  --cols: repeat(3, minmax(0, 1fr));
+}
+.p-day.p-lead {
+  visibility: hidden;
+}
+.p-day-h b a {
+  color: inherit;
+  text-decoration: none;
+}
+.p-body .tt-more {
+  margin-left: auto;
+}
+.p-body .tt-more > summary {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- Brain ---------- */
+/* a note's title: the TS cockpit draws the note's own first heading there (h2); here it is the page's h1 */
+.br-card .md-body > h1.br-note-t:first-child {
+  margin: 0 0 0.5em;
+  line-height: 1.3;
+  font-family: var(--font-head);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-figure);
+  letter-spacing: -0.02em;
+}
+@media (max-width: 760px) {
+  .br-card .md-body > h1.br-note-t:first-child {
+    font-size: var(--fs-title-phone);
+  }
+}
+.br-scope[aria-current],
+.br-chip[aria-current] {
+  color: var(--bg);
+  background: var(--ink);
+}
+#view :is(.br-scope, .br-chip, .br-row, .br-hit, .br-note) {
+  text-decoration: none;
+}
+.br-scope,
+.br-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6);
+}
+.br-empty {
+  padding: var(--sp-8) 0;
+}
+/* the side tree folds with <details> (a script's buttons in the TS cockpit) */
+.br-sd > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.br-sd > summary::-webkit-details-marker {
+  display: none;
+}
+.br-sd > summary .chev .ic {
+  transition: transform 0.12s;
+}
+.br-sd[open] > summary .chev .ic {
+  transform: rotate(90deg);
+}
+.br-sd .br-count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--fs-section);
+  font-variant-numeric: tabular-nums;
+}
+.br-tree-page .br-side {
+  display: block;
+  position: static;
+  max-height: none;
+  width: auto;
+}
+.br-ask-f textarea {
+  flex: 1;
+  min-width: 0;
+}
+/* the map of the brain (Loco's own picture: the TS cockpit draws it with a graph script) */
+.map {
+  margin: 0;
+  border: var(--bw) solid var(--edge);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow-hard-sm);
+  overflow: hidden;
+}
+.map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.map line {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.map circle {
+  fill: var(--info);
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.map circle.project {
+  fill: var(--accent);
+}
+.map circle.area {
+  fill: var(--done);
+}
+.map circle.private {
+  fill: var(--late);
+}
+.notice {
+  padding: var(--sp-10) var(--sp-14);
+  border: var(--bw) solid var(--edge);
+  border-radius: var(--r-lg);
+  background: var(--sunk);
+}
+.answer .note p {
+  white-space: pre-wrap;
+}
+
+/* ---------- dense rows of the pages without a slice of their own here (Listes, Récompenses, Favoris, Revue,
+ * Domaines et projets): the TS cockpit's dense row (br-row) — line icon, ink title, muted line, hairlines ---------- */
+.l-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.l-rows li + li {
+  border-top: 1px solid var(--line);
+}
+.l-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10);
+  min-height: 48px;
+  padding: var(--sp-6) var(--sp-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+#view a.l-row {
+  text-decoration: none;
+}
+.l-ic {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: var(--bw-thin) solid var(--edge);
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+}
+.l-ic .ic {
+  width: 14px;
+  height: 14px;
+}
+.l-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-body);
+}
+.l-main > b {
+  font-weight: var(--fw-semibold);
+}
+.l-main a {
+  color: inherit;
+}
+.l-main .muted {
+  font-size: var(--fs-small);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.l-rows .item.done .l-main {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.l-btn {
+  flex: none;
+  min-height: 32px;
+  padding: 0 var(--sp-12);
+  border: var(--bw) solid var(--edge);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  box-shadow: var(--shadow-hard-sm);
+  font-family: var(--font-head);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+.l-btn:disabled {
+  box-shadow: none;
+  border-style: dashed;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.l-btn.l-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  padding: 0;
+}
+.l-btn .ic,
+.l-tick .ic {
+  width: 14px;
+  height: 14px;
+}
+.l-tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: var(--bw) solid var(--edge);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+}
+.done > .l-row .l-tick {
+  background: var(--done);
+  color: var(--state-ink);
+}
+.l-add {
+  display: flex;
+  gap: var(--sp-8);
+  margin-top: var(--sp-10);
+}
+.l-add input {
+  flex: 1;
+  min-width: 0;
+}
+.l-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6);
+}
+.l-stale {
+  margin: var(--sp-12) 0 var(--sp-4);
+}
+.r-empty {
+  margin: 0;
+  padding: var(--sp-4) var(--sp-14) var(--sp-12);
+}
+.r-row .r-check {
+  border: none;
+  background: none;
+  padding: 0;
+}
+@media (pointer: coarse) {
+  .l-btn,
+  .l-btn.l-icon {
+    min-height: 40px;
+    min-width: 40px;
+  }
+  .l-tick {
+    width: 34px;
+    height: 34px;
+  }
+}
+.num-sec + .num-sec {
+  margin-top: var(--sp-28);
+}
+/* the menu's buttons: the kit's framed buttons, never the 32 px squares of the row's actions around them */
+.tt-actions .tt-menu button,
+.tt-menu button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-6);
+  width: auto;
+  height: auto;
+  min-height: 36px;
+  padding: var(--sp-6) var(--sp-14);
+  border: var(--bw) solid var(--edge);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  box-shadow: var(--shadow-hard-sm);
+  color: var(--ink);
+  font-family: var(--font-head);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+.tt-actions .tt-menu button.primary,
+.tt-menu button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.tt-menu button.danger {
+  color: var(--danger-text);
+}
+.tt-menu button .ic {
+  width: 14px;
+  height: 14px;
+}
+.tt-menu .tt-done button,
+.tt-menu .tt-edit > button {
+  align-self: flex-start;
+}
+@media (pointer: coarse) {
+  .tt-actions .tt-menu button,
+  .tt-menu button {
+    min-height: 40px;
+  }
+}
+
+.wa-name a {
+  color: inherit;
+}
+
+/* Semaine on a phone: the TS cockpit's short title, its [zoom] bar and arrows under it (not in the header), the days
+ * one under the other (its phone shows one day under a strip of seven, drawn by its script) */
+.ph-short {
+  display: none;
+}
+@media (max-width: 760px) {
+  .ph-long {
+    display: none;
+  }
+  .ph-short {
+    display: inline;
+  }
+  body[data-view="planner"] .top :is(.ph-step, .p-zoom, .p-today) {
+    display: none;
+  }
+  .p-grid .p-day {
+    display: flex;
+    margin-bottom: var(--sp-10);
+  }
+  .p-grid .p-day-h > b {
+    display: block;
+  }
+  .p-grid.p-month {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .p-grid.p-month .p-day {
+    margin-bottom: 0;
+  }
+  .p-zbar .p-zoom {
+    min-width: 0;
+  }
+  .p-zbar .p-zoom .seg-opt span {
+    padding: 0 var(--sp-4);
+  }
+  .p-day.p-lead {
+    display: none;
+  }
+  .p-grid.p-month .p-day.p-lead {
+    display: flex;
+  }
+  .p-zbar a.p-dstep {
+    color: var(--ink);
+  }
+  .p-zbar .seg-opt span {
+    min-height: 40px;
+  }
+}

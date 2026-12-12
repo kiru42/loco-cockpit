@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block title %}Aujourd’hui — Cockpit Loco{% endblock %}
+{% block eye %}{{ day }}{% endblock %}
+{% block heading %}Aujourd’hui{% endblock %}
+{% block sub %}{{ sub }}{% endblock %}
+{% block stats %}<a href="/" class="stat{% if due_now | length > 0 %} late{% endif %}"><b>{{ due_now | length }}</b> à faire maintenant</a><a href="#focus" class="stat"><b>{{ focus | length }}</b> en focus</a>{% endblock %}
+{% block main %}
+{% include "todos/_new.html" %}
+<div class="today-layout">
+  <div class="today-main">
+    <section class="today-sec today-todos" id="next">
+      <div class="sec-h"><span class="sec-n">01</span><h2 class="sec-t" id="tt-h">Todos du jour</h2><div class="sec-aside"><span class="load-h">{{ <loadbar l={load} /> }}</span></div></div>
+      {% set next_id = "" %}{% if next %}{% set next_id = next.todo.id %}{% endif %}
+      {% set shown = false %}
+      {% for t in focus %}{% if t.id == next_id %}{% set_global shown = true %}{% endif %}{% endfor %}
+      {% for t in due_now %}{% if t.id == next_id %}{% set_global shown = true %}{% endif %}{% endfor %}
+      {% if next and not shown %}
+      <h3 class="sub">Prochaine tâche</h3>
+      {% set t = next.todo %}{% set tone = "today" %}{% set is_next = true %}{% include "todos/_task.html" %}
+      {% endif %}
+      {% if focus | length > 0 %}
+      <h3 class="sub" id="focus">En focus · <span class="count">{{ focus | length }}</span></h3>
+      {% for t in focus %}{% set tone = "today" %}{% set is_next = t.id == next_id %}{% include "todos/_task.html" %}{% endfor %}
+      {% endif %}
+      <h3 class="sub" id="due-now">À faire aujourd'hui ou en retard · <span class="count">{{ due_now | length }}</span></h3>
+      {% if due_now | length == 0 %}<p class="muted">Rien d’urgent.</p>{% else %}
+      {% for t in due_now %}{% set tone = t.tone %}{% set is_next = t.id == next_id %}{% include "todos/_task.html" %}{% endfor %}
+      {% endif %}
+      {% if next %}<p class="muted small nt-why">Prochaine tâche : {{ next.todo.text }} — pourquoi : {{ next.why }}</p>{% else %}<p class="muted small nt-why">Rien à proposer : profite.</p>{% endif %}
+    </section>
+  </div>
+  <aside class="today-side">
+    <section class="panel w7" id="seven">
+      <div class="panel-h"><h2>7 jours</h2><span class="muted small">charge / temps libre</span></div>
+      <div class="w7-days" role="group" aria-label="Charge des 7 prochains jours">
+        {% for l in week %}
+        <a class="w7-day{% if l.today %} is-today{% endif %}{% if l.level != "ok" %} {{ l.level }}{% endif %}" href="/week?zoom=day&amp;start={{ l.day }}" data-day="{{ l.day }}" title="{{ l.label }} : {{ l.phrase }}"{% if l.today %} aria-current="date"{% endif %}><span class="w7-n">{{ l.w7.n }}</span> <span class="w7-plot cap-{{ l.w7.cap }} tot-{{ l.w7.tot }} pl-{{ l.w7.pl }} ag-{{ l.w7.ag }} lt-{{ l.w7.late }}" aria-hidden="true"><span class="w7-cap"></span>{% if l.total > 0 %}<span class="w7-bar">{% if l.w7.ag > 0 %}<i class="s-ag"></i>{% endif %}{% if l.w7.pl > 0 %}<i class="s-pl"></i>{% endif %}{% if l.w7.late > 0 %}<i class="s-late"></i>{% endif %}</span>{% endif %}</span> <span class="w7-lab">{{ l.w7.lab }}</span> <span class="sr-only">{{ l.label }} : {{ l.phrase }}</span></a>
+        {% endfor %}
+      </div>
+      <p class="w7-legend muted small"><span class="lg lg-pl">todos</span> <span class="lg lg-ag">agenda</span> <span class="lg lg-cap">temps libre</span></p>
+      <a class="linklike small" href="/settings">Modifier mon temps libre</a>
+    </section>
+  </aside>
+</div>
+{% endblock %}

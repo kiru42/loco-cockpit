@@ -1,0 +1,4 @@
+- [ ] Book the doctor [due:: 2026-12-07] [est:: 5m]
+- [ ] Walk 10,000 steps [every:: 2d] [est:: 30m]
+- [ ] Stretch [every:: day] [when:: matin] [est:: 10m] [short:: Stretch]
+- [ ] Weekly review [every:: wed] [when:: 20:00]

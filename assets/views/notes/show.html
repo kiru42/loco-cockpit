@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block title %}{{ title }} — Cockpit Loco{% endblock %}
+{% block heading %}Brain{% endblock %}
+{% block sub %}Tes notes : lectures, sources, projets et domaines{% endblock %}
+{% block main %}
+<div class="br-view">
+  {% include "brain/_head.html" %}
+  <div id="br-body">
+    <div class="br-note-page">
+      <div class="br-main">
+        <div class="br-main-top">
+          <a class="br-chip br-tree-tg" href="/brain/tree">{{ <ic n="folder" /> }} Arborescence</a>
+          <nav class="br-crumbs" aria-label="Fil d'Ariane">
+            <ol>
+              <li><a href="/brain">Brain</a></li>
+              {% for f in folders %}<li><span>{{ f }}</span></li>{% endfor %}
+              <li><span aria-current="page">{{ title }}</span></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="br-card">
+          <div class="br-note-h"><span class="br-kindchip">{{ kind }} · note</span></div>
+          <article class="md-body note">
+            <h1 class="br-note-t">{{ title }}</h1>
+            {# The HTML comes from the brain renderer, which drops raw HTML and unsafe links. #}
+            {{ html | safe }}
+          </article>
+        </div>
+      </div>
+      <aside class="br-aside" aria-label="À côté de la note">
+        {% if toc | length > 0 %}
+        <section class="br-sec br-toc">
+          <h3 id="br-toc-h">{{ <ic n="lists" /> }} Sommaire</h3>
+          <ol class="br-toc-l">
+            {% for h in toc %}<li class="br-toc-li"><span class="br-toc-i"><span class="br-toc-n">{{ loop.index }}</span><span class="br-toc-t">{{ h }}</span></span></li>{% endfor %}
+          </ol>
+        </section>
+        {% endif %}
+        <section class="br-sec br-infos">
+          <h3 id="br-infos-h">{{ <ic n="info" /> }} Infos</h3>
+          <dl>
+            <div><dt>Type</dt><dd>{{ kind }}</dd></div>
+            <div><dt>Dossier</dt><dd>{{ crumbs }}</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </div>
+</div>
+{% endblock %}

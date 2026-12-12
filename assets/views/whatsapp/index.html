@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block title %}WhatsApp — Cockpit Loco{% endblock %}
+{% block heading %}WhatsApp{% endblock %}
+{% block sub %}Tes messages reçus, une réponse prête pour chacun : rien ne part sans ton clic{% endblock %}
+{% block stats %}<span class="stat" id="wa-status">{{ status }}</span>{% endblock %}
+{% block main %}
+<div class="wa-view">
+  {% if linked %}
+  <section class="wa-sec wa-todo">
+    <div class="sec-h"><span class="sec-n">01</span><h2 class="sec-t" id="wa-todo-h">À répondre <span class="sec-x"><span class="wa-count">{{ chats | length }}</span></span></h2></div>
+    <div class="wa-grid">
+      {% for c in chats %}
+      <article class="wa-chat{% if c.current %} wa-on{% endif %}" aria-label="{{ c.name }}" id="chat-{{ loop.index }}">
+        <header class="wa-ch">
+          <span class="wa-av" aria-hidden="true">{{ c.initial }}</span>
+          <h3 class="wa-name"><a href="{{ c.href }}"{% if c.current %} aria-current="true"{% endif %}>{{ c.name }}</a></h3>
+        </header>
+        <ol class="wa-msgs">
+          {% for m in c.messages %}<li class="wa-msg {% if m.fromMe %}out{% else %}in{% endif %}"><span class="wa-txt">{{ m.text }}</span></li>{% endfor %}
+        </ol>
+        <form method="post" action="/whatsapp/messages" class="wa-reply">
+          <input type="hidden" name="chat" value="{{ c.jid }}"><input type="hidden" name="back" value="{{ path }}">
+          <label class="wa-rl" for="wa-r-{{ loop.index }}">Ta réponse</label>
+          <textarea name="text" rows="3" maxlength="4000" id="wa-r-{{ loop.index }}" placeholder="Écris ta réponse…">{{ c.draft }}</textarea>
+          <p class="wa-hint muted small">Rien ne part sans ton clic sur « Envoyer » ; aucune réponse automatique.</p>
+          <div class="wa-acts">
+            <button type="submit" class="btn primary">{{ <ic n="whatsapp" /> }} Envoyer</button>
+            <button type="submit" class="btn" formaction="/whatsapp/drafts">Garder le brouillon</button>
+            <button type="submit" class="btn" formaction="/whatsapp/drafts/suggestions">Proposer un brouillon</button>
+          </div>
+        </form>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% else %}
+  <section class="wa-sec">
+    <div class="sec-h"><span class="sec-n">01</span><h2 class="sec-t">Pas branché</h2></div>
+    <div class="panel"><p class="muted">Aucun appareil n’est lié et aucun QR n’est affiché : le choix de la bibliothèque et de l’appareil lié à retirer revient au propriétaire.</p></div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

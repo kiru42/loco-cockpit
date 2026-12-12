@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block title %}Récompenses — Cockpit Loco{% endblock %}
+{% block heading %}Récompenses{% endblock %}
+{% block sub %}Tes points se dépensent ici ; le Karma ne descend jamais.{% endblock %}
+{% block stats %}<span class="stat"><b>{{ wallet.balance }}</b> points</span><span class="stat"><b>{{ wallet.karma }}</b> Karma</span><span class="stat"><b>{{ wallet.today }}</b> gagnés aujourd’hui</span><span class="stat"><b>{{ wallet.last30 }}</b> sur 30 jours</span>{% endblock %}
+{% block main %}
+{% for l in lists %}
+<section class="num-sec">
+  <div class="sec-h"><span class="sec-n">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span><h2 class="sec-t">{{ l.name }} <span class="sec-x"><span class="count">{{ l.items | length }}</span></span></h2></div>
+  <div class="panel num-body">
+    <ul class="l-rows">
+      {% for i in l.items %}
+      <li><span class="l-row"><span class="l-main"><b>{{ i.text }}</b></span>
+        {% if i.price %}<span class="pill {% if i.price <= balance %}done{% else %}quiet{% endif %}">{{ i.price }} pts</span>{% else %}<span class="pill quiet">Prix à fixer</span>{% endif %}
+        <form method="post" action="/rewards/redemptions">
+          <input type="hidden" name="file" value="{{ l.file }}"><input type="hidden" name="n" value="{{ i.n }}">
+          <input type="hidden" name="item" value="{{ i.text }}"><input type="hidden" name="back" value="{{ path }}">
+          <button type="submit" class="l-btn" aria-label="Échanger : {{ i.text }}" {% if not i.price or i.price > balance %}disabled{% endif %}>Échanger</button>
+        </form>
+      </span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endfor %}
+<section class="num-sec">
+  <div class="sec-h"><span class="sec-n">★</span><h2 class="sec-t">Paliers de Karma</h2></div>
+  <div class="panel num-body">
+    <ul class="l-rows">
+      {% for t in tiers %}<li><span class="l-row"><span class="l-main"><b>{{ t.text }}</b><span class="muted">{{ t.list }}{% if t.horizon %} · {{ t.horizon }}{% endif %}</span></span><span class="pill {% if t.unlocked %}done{% else %}quiet{% endif %}">{{ t.karma }} Karma</span></span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

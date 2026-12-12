@@ -1,0 +1,5 @@
+{# The Brain view's top (the TS cockpit's br-view): its search, then the note filters and the ways in. Needs sub. #}
+<form class="br-search" method="get" action="/brain/search" role="search">
+  {{ <ic n="search" /> }}
+  <input id="br-q" type="search" name="q" value="{% if q is defined %}{{ q }}{% endif %}" maxlength="200" placeholder="Chercher un livre, une idée, un projet…" aria-label="Chercher dans le brain">
+</form>

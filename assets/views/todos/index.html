@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block title %}Timeline — Cockpit Loco{% endblock %}
+{% block eye %}{{ day }}{% endblock %}
+{% block heading %}Timeline{% endblock %}
+{% block sub %}Todos{% endblock %}
+{% block stats %}<a href="#tl-late" class="stat{% if overdue | length > 0 %} late{% endif %}"><b>{{ overdue | length }}</b> en retard</a><a href="#tl-today" class="stat"><b>{{ today | length }}</b> aujourd’hui</a><a href="#tl-next" class="stat"><b>{{ upcoming | length }}</b> à venir</a><span class="stat"><b>{{ undated }}</b> sans échéance</span>{% endblock %}
+{% block main %}
+{% include "todos/_new.html" %}
+<div class="timeline">
+  {% for section in [["late", "En retard", overdue, "Rien en retard."], ["today", "Aujourd’hui", today, "Rien de prévu aujourd’hui."], ["next", "À venir", upcoming, "Rien à venir."]] %}
+  <section class="panel bucket{% if section[0] == "late" %} late{% endif %}" id="tl-{{ section[0] }}">
+    <div class="panel-h">
+      <h2>{{ section[1] }} <span class="count">{{ section[2] | length }}</span></h2>
+    </div>
+    {% if section[2] | length == 0 %}
+    <p class="empty muted">{{ section[3] }}</p>
+    {% else %}
+    <div class="tl-rows">
+      {% for t in section[2] %}{% set tone = section[0] %}{% include "todos/_row.html" %}{% endfor %}
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

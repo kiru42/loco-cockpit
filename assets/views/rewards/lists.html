@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block title %}Listes — Cockpit Loco{% endblock %}
+{% block heading %}Listes{% endblock %}
+{% block sub %}Tes listes sans fin : à lire, à voir, à acheter…{% endblock %}
+{% block main %}
+{% for l in lists %}
+<section class="num-sec">
+  <div class="sec-h"><span class="sec-n">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span><h2 class="sec-t">{{ l.name }} <span class="sec-x"><span class="count">{{ l.items | length }}</span></span></h2></div>
+  <div class="panel num-body">
+    <ul class="l-rows">
+      {% for i in l.items %}
+      <li class="item{% if i.done %} done{% endif %}">
+        <span class="l-row">
+          <form method="post" action="/lists/items" class="tick-f">
+            <input type="hidden" name="file" value="{{ l.file }}"><input type="hidden" name="action" value="toggle">
+            <input type="hidden" name="n" value="{{ i.n }}"><input type="hidden" name="item" value="{{ i.text }}">
+            <input type="hidden" name="back" value="{{ path }}">
+            <button type="submit" class="l-tick" aria-label="{% if i.done %}Décocher{% else %}Cocher{% endif %} : {{ i.text }}">{% if i.done %}{{ <ic n="check" /> }}{% endif %}</button>
+          </form>
+          <span class="l-main">{{ i.text }}</span>
+          {% if not loop.first %}
+          <form method="post" action="/lists/items">
+            <input type="hidden" name="file" value="{{ l.file }}"><input type="hidden" name="action" value="move">
+            <input type="hidden" name="n" value="{{ i.n }}"><input type="hidden" name="to" value="0"><input type="hidden" name="item" value="{{ i.text }}">
+            <input type="hidden" name="back" value="{{ path }}">
+            <button type="submit" class="l-btn l-icon" aria-label="Mettre en haut : {{ i.text }}" title="Mettre en haut">{{ <ic n="up" /> }}</button>
+          </form>
+          {% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    <form method="post" action="/lists/items" class="l-add">
+      <input type="hidden" name="file" value="{{ l.file }}"><input type="hidden" name="action" value="add">
+      <input type="hidden" name="back" value="{{ path }}">
+      <input name="text" maxlength="200" required placeholder="Ajouter un élément" aria-label="Ajouter un élément">
+      <button type="submit" class="l-btn">Ajouter</button>
+    </form>
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

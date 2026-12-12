@@ -1,0 +1,1 @@
+{% if t.due_label %}<span class="chip due{% if tone == "late" %} overdue{% elif tone == "today" %} soon{% endif %}" title="{{ t.due }}">{{ t.due_label }}</span>{% endif %}{% if t.est_label %}<span class="chip est">{{ t.est_label }}</span>{% endif %}<a class="proj" href="{{ t.href }}">{{ t.folder_title }}</a>

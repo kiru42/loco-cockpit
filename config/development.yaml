@@ -1,0 +1,60 @@
+# Development: `cockpit-loco-dev.service` on 127.0.0.1:4386 (see AGENTS.md).
+logger:
+  enable: true
+  pretty_backtrace: true
+  level: <%= get_env(name="LOG_LEVEL", default="info") %>
+  format: compact
+
+server:
+  port: <%= get_env(name="PORT", default="4386") %>
+  binding: <%= get_env(name="BINDING", default="127.0.0.1") %>
+  host: http://127.0.0.1
+  middlewares:
+    static:
+      enable: true
+      must_exist: true
+      precompressed: false
+      folder:
+        uri: "/static"
+        path: "assets/static"
+      fallback: "assets/static/404.html"
+    # Refuses cross-site form posts (Rails' protect_from_forgery).
+    forgery_protection:
+      enable: true
+
+workers:
+  mode: ForegroundBlocking
+
+database:
+  uri: <%= get_env(name="DATABASE_URL", default="sqlite://cockpit_loco_development.sqlite?mode=rwc") %>
+  enable_logging: false
+  connect_timeout: 500
+  idle_timeout: 500
+  min_connections: 1
+  max_connections: 1
+  auto_migrate: true
+  dangerously_truncate: false
+  dangerously_recreate: false
+
+settings:
+  brain:
+    path: "<%= get_env(name="BRAIN_PATH", default="") %>"
+    show_private: <%= get_env(name="BRAIN_SHOW_PRIVATE", default="false") %>
+  access:
+    team_domain: "<%= get_env(name="ACCESS_TEAM_DOMAIN", default="") %>"
+    aud: "<%= get_env(name="ACCESS_AUD", default="") %>"
+    allowed_emails: "<%= get_env(name="ACCESS_ALLOWED_EMAILS", default="owner@example.com") %>"
+    dev_bypass: <%= get_env(name="ACCESS_DEV_BYPASS", default="false") %>
+  hosts: [cockpit-loco.example.com, 127.0.0.1, localhost]
+  ask:
+    engine: "<%= get_env(name="ASK_ENGINE", default="") %>"
+    key_file: "<%= get_env(name="ASK_CLAUDE_KEY_FILE", default="") %>"
+    model: "<%= get_env(name="ASK_CLAUDE_MODEL", default="") %>"
+    fake_text: "<%= get_env(name="ASK_FAKE_TEXT", default="") %>"
+    per_hour: <%= get_env(name="ASK_PER_HOUR", default="20") %>
+    cap_cents: <%= get_env(name="ASK_CAP_CENTS", default="500") %>
+  push:
+    keys_file: "<%= get_env(name="PUSH_KEYS_FILE", default="dev-vapid.json") %>"
+    subject: "mailto:owner@example.com"
+  calendar: "<%= get_env(name="CALENDAR", default="") %>"
+  whatsapp: "<%= get_env(name="WHATSAPP_CLIENT", default="") %>"

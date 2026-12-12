@@ -1,0 +1,13 @@
+{# A todo as a Timeline row (the TS cockpit's row-task): when, ✓, its text, chips, ⋯. Needs t, tone. #}
+<div class="row-task {% if t.doing %}doing{% else %}backlog{% endif %}">
+  <span class="when{% if tone == "today" %} is-today{% endif %}"><b>{% if t.due_label %}{{ t.due_label }}{% else %}Sans date{% endif %}</b><span>{% if tone == "late" %}en retard{% elif tone == "today" %}aujourd’hui{% elif t.due %}{{ t.due }}{% else %}à planifier{% endif %}</span></span>
+  <span class="tl-node"></span>
+  <form method="post" action="/completions" class="tick-f">
+    <input type="hidden" name="id" value="{{ t.id }}">
+    <input type="hidden" name="hash" value="{{ t.hash }}">
+    <input type="hidden" name="back" value="{{ path }}">
+    <button type="submit" class="tick" title="Fait" aria-label="Fait : {{ t.text }}">{{ <ic n="check" /> }}</button>
+  </form>
+  <span class="tl-main"><a class="t" href="{{ t.href }}">{{ t.text }}</a></span>
+  <div class="meta">{% if t.est_label %}<span class="chip est">{{ t.est_label }}</span>{% endif %}<a class="proj" href="{{ t.href }}">{{ t.folder_title }}</a>{% include "todos/_actions.html" %}</div>
+</div>

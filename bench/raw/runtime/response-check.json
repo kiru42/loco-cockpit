@@ -1,0 +1,33 @@
+{
+ "healthz": {
+  "loco": [
+   200,
+   31
+  ]
+ },
+ "todos_html": {
+  "loco": [
+   200,
+   425480
+  ]
+ },
+ "todos_inertia_json": {},
+ "folders_html": {
+  "loco": [
+   200,
+   6293
+  ]
+ },
+ "search_html": {
+  "loco": [
+   200,
+   15216
+  ]
+ },
+ "note_html": {
+  "loco": [
+   200,
+   2761
+  ]
+ }
+}

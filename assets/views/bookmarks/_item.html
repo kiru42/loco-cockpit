@@ -1,0 +1,23 @@
+<li>
+  <span class="l-row">
+    <span class="l-ic">{{ <ic n="link" /> }}</span>
+    <span class="l-main">{% if b.href %}<a href="{{ b.href }}" rel="noopener noreferrer"><b>{{ b.title }}</b></a>{% else %}<b>{{ b.title }}</b>{% endif %}<span class="muted">{{ b.site }}</span></span>
+    <details class="tt-more">
+      <summary title="Actions" aria-label="Actions">{{ <ic n="dots" /> }}</summary>
+      <div class="menu tt-menu">
+        <form method="post" action="/bookmarks">
+          <input type="hidden" name="n" value="{{ b.n }}"><input type="hidden" name="item" value="{{ b.url }}"><input type="hidden" name="back" value="{{ path }}">
+          <button type="submit" name="action" value="pin">{{ <ic n="pin" /> }} {% if b.pin %}Désépingler{% else %}Épingler{% endif %}</button>
+          <button type="submit" name="action" value="archive">{{ <ic n="archive" /> }} Archiver</button>
+          <button type="submit" name="action" value="delete" class="danger">{{ <ic n="trash" /> }} Supprimer</button>
+        </form>
+        <div class="menu-h">Déplacer vers</div>
+        <form method="post" action="/bookmarks" class="tt-move">
+          <input type="hidden" name="action" value="move"><input type="hidden" name="n" value="{{ b.n }}"><input type="hidden" name="item" value="{{ b.url }}"><input type="hidden" name="back" value="{{ path }}">
+          <select name="folder" aria-label="Déplacer vers">{% for f in folders %}<option value="{{ f.value }}">{{ f.label }}</option>{% endfor %}</select>
+          <button type="submit">Déplacer</button>
+        </form>
+      </div>
+    </details>
+  </span>
+</li>

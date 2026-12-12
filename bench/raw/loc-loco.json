@@ -1,0 +1,32 @@
+{
+ "lang": "loco",
+ "root": "loco",
+ "categories": {
+  "templates": {
+   "files": 25,
+   "lines": 634,
+   "code": 633
+  },
+  "frontend": {
+   "files": 2,
+   "lines": 162,
+   "code": 154
+  },
+  "css": {
+   "files": 2,
+   "lines": 807,
+   "code": 803
+  },
+  "backend": {
+   "files": 50,
+   "lines": 6952,
+   "code": 6523
+  },
+  "backend_tests": {
+   "files": 40,
+   "lines": 2692,
+   "code": 2656
+  }
+ },
+ "commit": "338f9c3a3d0b"
+}

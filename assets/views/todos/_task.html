@@ -1,0 +1,14 @@
+{# A todo as a row of « Todos du jour » (the TS cockpit's todayTask): ✓, its text and chips, then ⋯. Needs t, tone. #}
+<div class="today-task {% if t.doing %}doing{% else %}backlog{% endif %}{% if is_next %} is-next{% endif %}"{% if is_next %} role="group" aria-label="Prochaine tâche : {{ t.text }}"{% endif %}>
+  <form method="post" action="/completions" class="tick-f">
+    <input type="hidden" name="id" value="{{ t.id }}">
+    <input type="hidden" name="hash" value="{{ t.hash }}">
+    <input type="hidden" name="back" value="{{ path }}">
+    <button type="submit" class="tick" title="Fait" aria-label="Fait : {{ t.text }}">{{ <ic n="check" /> }}</button>
+  </form>
+  <div class="tt-body">
+    <a class="text tt-open block" href="{{ t.href }}">{{ t.text }}</a>
+    <div class="meta">{% include "todos/_chips.html" %}</div>
+  </div>
+  <div class="tt-actions">{% include "todos/_actions.html" %}</div>
+</div>

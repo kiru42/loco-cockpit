@@ -1,0 +1,32 @@
+{
+ "rps": 972.7604087222276,
+ "p50_ms": 0.473175,
+ "p95_ms": 2.899309,
+ "p99_ms": 7.9552119999999995,
+ "avg_ms": 1.0154779070914712,
+ "requests": 29190,
+ "ok_2xx": 29190,
+ "non_2xx": 0,
+ "errors": 0,
+ "status_codes": {
+  "200": 29190
+ },
+ "error_kinds": {},
+ "peak_vmrss_kb": 117716,
+ "cpu_s": 15.18,
+ "cpu_ms_per_1k_req": 520.0411099691676,
+ "loadavg_before": [
+  "5.79",
+  "6.75",
+  "7.36"
+ ],
+ "loadavg_after": [
+  "5.33",
+  "6.55",
+  "7.27"
+ ],
+ "app": "loco",
+ "scenario": "healthz",
+ "concurrency": 1,
+ "run": 3
+}

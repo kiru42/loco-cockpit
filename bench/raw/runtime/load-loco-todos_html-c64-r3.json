@@ -1,0 +1,32 @@
+{
+ "rps": 87.00642115241985,
+ "p50_ms": 709.0449669999999,
+ "p95_ms": 1120.9603960000002,
+ "p99_ms": 1311.126748,
+ "avg_ms": 730.3332557529222,
+ "requests": 2651,
+ "ok_2xx": 2651,
+ "non_2xx": 0,
+ "errors": 0,
+ "status_codes": {
+  "200": 2651
+ },
+ "error_kinds": {},
+ "peak_vmrss_kb": 127652,
+ "cpu_s": 58.43,
+ "cpu_ms_per_1k_req": 22040.739343643905,
+ "loadavg_before": [
+  "9.45",
+  "8.31",
+  "7.73"
+ ],
+ "loadavg_after": [
+  "12.26",
+  "9.07",
+  "8.00"
+ ],
+ "app": "loco",
+ "scenario": "todos_html",
+ "concurrency": 64,
+ "run": 3
+}

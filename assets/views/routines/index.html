@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block title %}Routines — Cockpit Loco{% endblock %}
+{% block heading %}Routines{% endblock %}
+{% block sub %}{{ day }}{% endblock %}
+{% block stats %}<span class="stat"><b>{{ due }}</b> à faire aujourd’hui</span><span class="stat"><b>{{ done }}</b> faites</span>{% endblock %}
+{% block main %}
+<div class="routines-view">
+  {% for g in groups %}
+  <section class="pillar panel r-group{% if g.routines | length == 0 %} r-none{% endif %}">
+    <div class="panel-h"><div class="r-gh"><h2>{{ g.label }}</h2><span class="count">{{ g.routines | length }}</span></div></div>
+    {% if g.routines | length == 0 %}<p class="muted small r-empty">Rien à ce moment de la journée.</p>{% endif %}
+    {% for r in g.routines %}
+    <div class="r-row {% if r.doneToday %}done{% else %}due{% endif %}">
+      <div class="r-head">
+        <form method="post" action="/checkins" class="tick-f">
+          <input type="hidden" name="id" value="{{ r.id }}">
+          <input type="hidden" name="hash" value="{{ r.hash }}">
+          <input type="hidden" name="done" value="{% if r.doneToday %}0{% else %}1{% endif %}">
+          <input type="hidden" name="back" value="{{ path }}">
+          <button type="submit" class="r-check {% if r.doneToday %}done{% else %}due{% endif %}" aria-pressed="{% if r.doneToday %}true{% else %}false{% endif %}"
+            aria-label="{% if r.doneToday %}Retirer la validation : {% else %}Valider : {% endif %}{{ r.name }}"><span class="rcheck {% if r.doneToday %}done{% else %}due{% endif %}" aria-hidden="true">{% if r.doneToday %}{{ <ic n="check" /> }}{% endif %}</span></button>
+        </form>
+        <span class="r-name block">
+          <span class="r-title"><span class="r-label">{{ r.name }}</span>{% if r.streak > 0 %}<span class="r-streak" title="{{ r.streak }} j de suite">{{ <ic n="streak" /> }}{{ r.streak }}</span>{% endif %}</span>
+          <span class="r-sub muted small">{{ r.cadence }}{% if r.estLabel %} · {{ r.estLabel }}{% endif %}{% if r.progress %} · {{ r.progress.count }}/{{ r.progress.target }} cette semaine{% endif %}</span>
+        </span>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endfor %}
+  <section class="pillar panel r-group r-later">
+    <div class="panel-h"><div class="r-gh"><h2>Pas aujourd’hui</h2><span class="count">{{ later | length }}</span></div></div>
+    <div class="l-chips">{% for r in later %}<span class="chip">{{ r.name }} · {{ r.cadence }}</span>{% endfor %}</div>
+  </section>
+</div>
+{% endblock %}

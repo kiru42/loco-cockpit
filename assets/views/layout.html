@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr" data-palette="{{ palette }}"{% if night %} data-night="{{ night }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}Cockpit Loco{% endblock %}</title>
+  <link rel="stylesheet" href="/static/cockpit.css">
+  <link rel="stylesheet" href="/static/night.css">
+  <link rel="stylesheet" href="/static/bars.css">
+  <link rel="stylesheet" href="/static/loco.css">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/static/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icons/icon-apple-180.png">
+  <meta name="theme-color" content="#f4efe3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cockpit">
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-view="{{ view }}">
+  <!-- The app shell of the TS cockpit: side navigation on a desktop, page header, tab bar on a phone. -->
+  <aside id="side" class="side">
+    <div class="brand">
+      <img class="logo" src="/static/icons/icon-logo-36.png" srcset="/static/icons/icon-logo-36.png 1x, /static/icons/icon-logo-72.png 2x, /static/icons/icon-logo-108.png 3x" width="36" height="36" alt="Cockpit">
+      <span class="brand-t"><span class="brand-name">Cockpit</span><span id="today" class="muted">{{ short_today }}</span></span>
+    </div>
+    <div class="side-tools">
+      <a id="cmdk" class="cmdk" href="/brain/search" title="Rechercher"><svg class="cmdk-i" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.5 3.5"/></svg><span class="cmdk-l">Rechercher</span><kbd>⌘K</kbd></a>
+      <a id="new" class="primary" href="/#nouvelle" aria-label="Nouvelle todo" title="Nouvelle todo">{{ <ic n="plus" /> }}</a>
+    </div>
+    <nav class="tabs" aria-label="Vues">
+      {% for g in nav_groups %}
+      <div class="nav-g">
+        <p class="nav-h" id="g-{{ g.id }}">{{ g.label }}</p>
+        <ul aria-labelledby="g-{{ g.id }}">
+          {% for i in g.items %}
+          <li><a href="{{ i.href }}" data-view="{{ i.view }}" title="{{ i.label }}"{% if i.nav == nav %} class="active" aria-current="page"{% endif %}><span class="ni">{{ <ic n={i.icon} /> }}</span><span class="nl">{{ i.label }}</span><span class="cnt"></span></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </nav>
+    <div class="side-foot">
+      <a id="more" class="side-more{% if nav == "settings" %} active{% endif %}" href="/settings" data-view="settings" title="Réglages"{% if nav == "settings" %} aria-current="page"{% endif %}>{{ <ic n="settings" /> }}<span>Réglages</span></a>
+    </div>
+  </aside>
+
+  <header class="top">
+    <div class="wrap">
+      {% block head_before %}{% endblock %}
+      <div class="ph-t">
+        <p id="view-eye" class="ph-eye">{% block eye %}{% endblock %}</p>
+        <h1 id="view-title">{% block heading %}Cockpit{% endblock %}</h1>
+        <p id="view-sub" class="ph-sub">{% block sub %}{% endblock %}</p>
+      </div>
+      {% block head_after %}{% endblock %}
+      <div class="actions">{% block actions %}{% endblock %}<a class="top-search" href="/brain/search" title="Rechercher" aria-label="Rechercher">{{ <ic n="search" /> }}</a></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="bar">
+      <div id="stats" class="stats" role="group" aria-label="Résumé">{% block stats %}{% endblock %}</div>
+    </section>
+    <div id="view">
+      {% block main %}{% endblock %}
+    </div>
+  </main>
+
+  <nav id="bnav" class="bnav" aria-label="Navigation">
+    <a href="/today" data-view="today"{% if nav == "today" %} class="active" aria-current="page"{% endif %}><span class="bi">{{ <ic n="today" /> }}</span><span>Aujourd’hui</span></a>
+    <a href="/week" data-view="planner"{% if nav == "week" %} class="active" aria-current="page"{% endif %}><span class="bi">{{ <ic n="planner" /> }}</span><span>Semaine</span></a>
+    <a id="bnav-new" class="primary" href="/#nouvelle" aria-label="Nouvelle todo" title="Nouvelle todo"><span>{{ <ic n="plus" /> }}</span></a>
+    <a href="/goals" data-view="goals"{% if nav == "goals" %} class="active" aria-current="page"{% endif %}><span class="bi">{{ <ic n="goals" /> }}</span><span>Objectifs</span></a>
+    <a id="bnav-more" href="#plus" aria-haspopup="menu"{% if nav != "today" and nav != "week" and nav != "goals" %} class="active"{% endif %}><span class="bi">{{ <ic n="more" /> }}</span><span>Plus</span></a>
+  </nav>
+  <div id="plus" class="plus-wrap">
+    <a class="plus-scrim" href="#" aria-label="Fermer" tabindex="-1"></a>
+    <div class="menu more-menu plus-sheet sheet" role="dialog" aria-label="Plus">
+      <a class="ps-search" href="/brain/search"><span>{{ <ic n="search" /> }}</span>Todos, notes, favoris…</a>
+      {% for g in nav_groups %}
+      <div class="menu-h">{{ g.label }}</div>
+      <div class="ps-grid">
+        {% for i in g.items %}{% if not i.in_bar %}<a href="{{ i.href }}"{% if i.nav == nav %} class="on" aria-current="page"{% endif %}><span>{{ <ic n={i.icon} /> }}</span>{{ i.label }}</a>{% endif %}{% endfor %}
+        {% if loop.last %}<a href="/settings"{% if nav == "settings" %} class="on" aria-current="page"{% endif %}><span>{{ <ic n="settings" /> }}</span>Réglages</a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div id="toasts" role="status" aria-live="polite">
+    {% if toast %}
+    <div class="toast{% if toast.error %} error{% endif %}">
+      <span>{% if toast.error %}{{ toast.error }}{% else %}{{ toast.message }}{% endif %}</span>
+      {% if toast.undo %}
+      <form method="post" action="/undo">
+        <input type="hidden" name="sha" value="{{ toast.undo }}">
+        <input type="hidden" name="back" value="{{ path }}">
+        <button type="submit">Annuler</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>

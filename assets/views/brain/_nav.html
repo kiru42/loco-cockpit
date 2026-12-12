@@ -1,0 +1,17 @@
+{# The ways into the brain (the TS cockpit's br-scopes-row): Tout / Livres / Sources / Projets / Domaines, the map, the tree, a question. #}
+<div class="br-scopes-row">
+  <div class="br-scopes" role="group" aria-label="Filtrer les notes">
+    {% if scopes is defined %}
+    {% for s in scopes %}<a class="br-scope" href="{{ s.href }}"{% if s.current %} aria-current="true"{% endif %}><span>{{ s.label }}</span>{% if s.count > 0 %}<span class="br-sc">{{ s.count }}</span>{% endif %}</a>{% endfor %}
+    {% else %}
+    <a class="br-scope" href="/brain"{% if sub == "home" %} aria-current="true"{% endif %}><span>Accueil</span></a>
+    <a class="br-scope" href="/brain/search?scope=books">{{ <ic n="book" /> }}<span>Livres</span></a>
+    <a class="br-scope" href="/brain/search?scope=sources">{{ <ic n="doc" /> }}<span>Sources</span></a>
+    <a class="br-scope" href="/brain/search?scope=projects">{{ <ic n="folder" /> }}<span>Projets</span></a>
+    <a class="br-scope" href="/brain/search?scope=areas">{{ <ic n="area" /> }}<span>Domaines</span></a>
+    {% endif %}
+  </div>
+  <a class="br-chip br-maplink" href="/brain/tree"{% if sub == "tree" %} aria-current="true"{% endif %}>{{ <ic n="folder" /> }}<span>Arborescence</span></a>
+  <a class="br-chip br-maplink" href="/brain/map"{% if sub == "map" %} aria-current="true"{% endif %}>{{ <ic n="graph" /> }}<span>Carte du brain</span></a>
+  <a class="br-chip br-maplink" href="/ask"{% if sub == "ask" %} aria-current="true"{% endif %}>{{ <ic n="idea" /> }}<span>Demander au brain</span></a>
+</div>

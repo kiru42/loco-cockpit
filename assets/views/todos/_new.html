@@ -1,0 +1,18 @@
+{# « Nouvelle todo » (the TS cockpit's quick-add bar, then its editor's fields). #}
+<details class="new-todo" id="nouvelle">
+  <summary class="quick-add"><span class="qa-plus">{{ <ic n="plus" /> }}</span><span class="qa-l">Nouvelle todo</span><kbd class="qa-key">N</kbd></summary>
+  <form method="post" action="/todos" class="panel nt-form">
+    <input type="hidden" name="back" value="{{ path }}">
+    <label class="form-field"><span class="field-lbl">Texte</span><input name="text" required maxlength="500" autocomplete="off"></label>
+    <label class="form-field"><span class="field-lbl">Projet ou domaine</span>
+      <select name="folder">
+        {% for f in folders %}<option value="{{ f.path }}">{{ f.title }}</option>{% endfor %}
+      </select>
+    </label>
+    <div class="row">
+      <label class="form-field"><span class="field-lbl">Échéance</span><input name="due" placeholder="2026-12-24" maxlength="10" autocomplete="off"></label>
+      <label class="form-field"><span class="field-lbl">Estimation (temps)</span><input name="est" placeholder="45m · 1h · 1h30" maxlength="10" autocomplete="off"></label>
+    </div>
+    <button type="submit" class="primary">Ajouter</button>
+  </form>
+</details>

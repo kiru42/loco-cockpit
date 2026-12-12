@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block title %}Demander au brain — Cockpit Loco{% endblock %}
+{% block heading %}Brain{% endblock %}
+{% block sub %}Tes notes : lectures, sources, projets et domaines{% endblock %}
+{% block main %}
+<div class="br-view">
+{% set sub = "ask" %}{% include "brain/_head.html" %}
+<div id="br-body">
+{% include "brain/_nav.html" %}
+<section class="panel br-ask">
+<h2 class="br-ask-t" id="br-ask-h">{{ <ic n="idea" /> }} Demander au brain</h2>
+{% if not configured %}<p class="notice">{{ not_set_up }}</p>{% endif %}
+<form method="post" action="/ask" class="br-ask-f">
+  <textarea name="question" rows="2" maxlength="500" required placeholder="Pose une question à tes notes…" aria-label="Ta question au brain">{{ question }}</textarea>
+  <button type="submit" class="primary br-ask-go">Demander</button>
+</form>
+<p class="br-ask-why">Au plus {{ per_hour }} questions par heure · dépensé ce mois : {{ spent }} sur {{ cap }}. Rien n’est écrit dans le brain.</p>
+{% if answer %}
+<div class="br-ask-out answer">
+  <h3>Réponse</h3>
+  <div class="md-body note"><p>{{ answer.text }}</p></div>
+  {% if answer.sources | length > 0 %}
+  <h3>Sources</h3>
+  <ol class="br-rows">{% for s in answer.sources %}<li value="{{ s.n }}"><a href="{{ s.href }}">{{ s.title }}</a>{% if s.heading %} <span class="muted">› {{ s.heading }}</span>{% endif %}</li>{% endfor %}</ol>
+  {% endif %}
+</div>
+{% endif %}
+</section>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{
+  "name": "Cockpit Loco",
+  "short_name": "Cockpit Loco",
+  "description": "Todos, routines et objectifs du brain (version d'essai en Loco)",
+  "lang": "fr",
+  "start_url": "/today?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4efe3",
+  "theme_color": "#f4efe3",
+  "icons": [
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/static/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Aujourd'hui", "url": "/today" },
+    { "name": "Semaine", "url": "/week" },
+    { "name": "Routines", "url": "/routines" }
+  ]
+}

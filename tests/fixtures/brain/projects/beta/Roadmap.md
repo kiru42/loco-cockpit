@@ -1,0 +1,2 @@
+- [ ] Month deadline [due:: 2026-11]
+  - [ ] Subtask stays out [due:: 2026-12-02]

@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block title %}Recherche — Cockpit Loco{% endblock %}
+{% block heading %}Brain{% endblock %}
+{% block sub %}Tes notes : lectures, sources, projets et domaines{% endblock %}
+{% block main %}
+<div class="br-view">
+  {% set sub = "search" %}
+  <form class="br-search" method="get" action="/brain/search" role="search">
+    {{ <ic n="search" /> }}
+    <input type="hidden" name="scope" value="{{ scope }}">
+    <input id="br-q" type="search" name="q" value="{{ q }}" maxlength="200" autofocus placeholder="Chercher un livre, une idée, un projet…" aria-label="Chercher dans le brain">
+  </form>
+  <div id="br-body">
+    {% include "brain/_nav.html" %}
+    {% if q %}
+    <ul class="br-hits" aria-label="Résultats">
+      {% for h in hits %}<li class="hit"><a class="br-hit" href="{{ h.href }}"><span class="br-ht">{{ h.title }}</span><span class="br-hs">{{ h.snippet }}</span></a></li>
+      {% else %}<li><p class="muted br-empty">Rien trouvé.</p></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

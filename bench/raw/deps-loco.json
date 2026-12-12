@@ -1,0 +1,8 @@
+{
+ "commit": "338f9c3a3d0b",
+ "direct": 22,
+ "direct_dev": 6,
+ "lock_packages": 480,
+ "in_artifact": 336,
+ "in_artifact_note": "crates in `cargo tree -e normal` for linux (workspace crates excluded: own package)"
+}

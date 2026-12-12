@@ -1,0 +1,9 @@
+{
+ "loco": {
+  "vmrss_kb": 125356,
+  "vmhwm_kb": 128256,
+  "pss_kb": 122916,
+  "threads": 8,
+  "procs": 1
+ }
+}
